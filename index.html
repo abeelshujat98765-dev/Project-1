@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELAN NOIRE · Luxury Fragrance</title>
+  <!-- Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    /* ==========================
+       RESET & BASE
+    ========================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --gold: #D4AF37;
+      --gold-light: #F5E6B0;
+      --gold-dark: #B8960F;
+      --dark: #0a0a0a;
+      --dark-surface: #141414;
+      --cream: #faf8f5;
+      --text-light: #f0ece4;
+      --text-muted: #9a9488;
+      --font-display: 'Playfair Display', serif;
+      --font-body: 'Inter', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--cream);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ==========================
+       SCROLLBAR
+    ========================== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--gold);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--gold-dark);
+    }
+
+    /* ==========================
+       NAVBAR
+    ========================== */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 60px;
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+      flex-wrap: wrap;
+      gap: 16px 30px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      transition: all 0.3s ease;
+    }
+
+    #navbar.scrolled {
+      background: rgba(10, 10, 10, 0.97);
+      box-shadow: 0 4px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    /* ----- LOGO ----- */
+    .logo-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 50px;
+      height: 50px;
+      background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--dark);
+      box-shadow: 0 0 0 2px var(--dark), 0 0 0 4px var(--gold);
+      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: logoPulse 3s infinite alternate;
+      flex-shrink: 0;
+      font-family: var(--font-display);
+    }
+
+    @keyframes logoPulse {
+      0% {
+        transform: scale(1) rotate(0deg);
+        box-shadow: 0 0 0 2px var(--dark), 0 0 0 4px var(--gold);
+      }
+      100% {
+        transform: scale(1.06) rotate(4deg);
+        box-shadow: 0 0 0 4px var(--dark), 0 0 0 8px var(--gold), 0 0 40px rgba(212, 175, 55, 0.25);
+      }
+    }
+
+    .logo-wrapper:hover .logo-icon {
+      animation: logoSpin 0.8s ease forwards;
+    }
+
+    @keyframes logoSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.12); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .logo-text {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 30px;
+      letter-spacing: 2.5px;
+      font-weight: 700;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.15);
+      transition: 0.3s;
+    }
+
+    .logo-wrapper:hover .logo-text {
+      text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    }
+
+    /* ----- nav links ----- */
+    #navbar nav {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    #navbar nav a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s ease;
+      position: relative;
+      letter-spacing: 0.5px;
+    }
+
+    #navbar nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--gold);
+      transition: 0.3s;
+    }
+
+    #navbar nav a:hover {
+      color: #fff;
+    }
+
+    #navbar nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ----- buttons ----- */
+    .nav-btn {
+      background: var(--gold);
+      color: var(--dark);
+      padding: 10px 32px;
+      border: none;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+      letter-spacing: 0.8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn:hover {
+      background: #fff;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 36px rgba(212, 175, 55, 0.35);
+    }
+
+    .nav-btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(212, 175, 55, 0.3);
+      color: rgba(255, 255, 255, 0.8);
+      padding: 10px 28px;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.3s;
+      letter-spacing: 0.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================
+       HERO VIDEO
+    ========================== */
+    .video-container {
+      width: 100%;
+      height: 85vh;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.75) saturate(1.05);
+    }
+
+    .video-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 50%;
+      background: linear-gradient(0deg, rgba(10, 10, 10, 0.7) 0%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .video-text {
+      position: absolute;
+      bottom: 80px;
+      left: 60px;
+      z-index: 2;
+      max-width: 550px;
+    }
+
+    .video-text .badge {
+      display: inline-block;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      color: var(--gold);
+      padding: 4px 18px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .video-text h1 {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.08;
+      letter-spacing: -1px;
+    }
+
+    .video-text h1 span {
+      color: var(--gold);
+    }
+
+    .video-text p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 1.1rem;
+      margin-top: 12px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* ==========================
+       HEADING
+    ========================== */
+    .heading {
+      text-align: center;
+      padding: 70px 20px 40px;
+    }
+
+    .heading .subtitle {
+      font-size: 0.75rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .heading h1 {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 1px;
+    }
+
+    .heading h1 span {
+      color: var(--gold-dark);
+    }
+
+    .heading p {
+      color: #888;
+      font-size: 1rem;
+      max-width: 500px;
+      margin: 10px auto 0;
+      font-weight: 300;
+    }
+
+    /* ==========================
+       PRODUCT GRID
+    ========================== */
+    .service-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 40px 60px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px 35px;
+    }
+
+    /* ==========================
+       PRODUCT CARD
+    ========================== */
+    .service-card {
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.04);
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      position: relative;
+      border: 1px solid rgba(212, 175, 55, 0.06);
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    .service-card:nth-child(1) { animation-delay: 0.05s; }
+    .service-card:nth-child(2) { animation-delay: 0.10s; }
+    .service-card:nth-child(3) { animation-delay: 0.15s; }
+    .service-card:nth-child(4) { animation-delay: 0.20s; }
+    .service-card:nth-child(5) { animation-delay: 0.25s; }
+    .service-card:nth-child(6) { animation-delay: 0.30s; }
+    .service-card:nth-child(7) { animation-delay: 0.35s; }
+    .service-card:nth-child(8) { animation-delay: 0.40s; }
+    .service-card:nth-child(9) { animation-delay: 0.45s; }
+    .service-card:nth-child(10) { animation-delay: 0.50s; }
+    .service-card:nth-child(11) { animation-delay: 0.55s; }
+    .service-card:nth-child(12) { animation-delay: 0.60s; }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: -1px;
+      border-radius: 29px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      opacity: 0;
+      transition: opacity 0.5s;
+      z-index: -1;
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+      border-color: transparent;
+    }
+
+    .service-card .img-wrapper {
+      width: 100%;
+      padding-top: 100%;
+      position: relative;
+      overflow: hidden;
+      background: #f5f2ed;
+      flex-shrink: 0;
+    }
+
+    .service-card .img-wrapper img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.7s ease, filter 0.5s;
+      display: block;
+    }
+
+    .service-card:hover .img-wrapper img {
+      transform: scale(1.08);
+      filter: brightness(1.03) contrast(1.02);
+    }
+
+    .service-card .badge-sale {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+      z-index: 2;
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+    }
+
+    .service-card h3 {
+      margin-top: 20px;
+      padding: 0 16px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.5px;
+      transition: 0.3s;
+    }
+
+    .service-card:hover h3 {
+      color: var(--gold-dark);
+    }
+
+    .service-card .price {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--gold-dark);
+      margin-top: 2px;
+    }
+
+    .service-card .price span {
+      font-size: 0.85rem;
+      color: #aaa;
+      text-decoration: line-through;
+      font-weight: 400;
+      margin-left: 8px;
+    }
+
+    .service-card p {
+      color: #777;
+      padding: 4px 22px 8px;
+      line-height: 1.7;
+      font-size: 0.9rem;
+      font-weight: 300;
+      flex: 1;
+    }
+
+    .service-card .card-btn {
+      margin: 10px 20px 24px;
+      padding: 13px 36px;
+      border: none;
+      border-radius: 60px;
+      background: var(--dark);
+      color: var(--gold);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s ease;
+      letter-spacing: 0.8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-card .card-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+      transform: scale(1.04) translateY(-2px);
+      box-shadow: 0 12px 32px rgba(212, 175, 55, 0.3);
+    }
+
+    .service-card .card-btn i {
+      font-size: 13px;
+    }
+
+    /* ==========================
+       FOOTER
+    ========================== */
+    footer {
+      background: var(--dark);
+      color: #ececec;
+      margin-top: 20px;
+      padding: 60px 40px 30px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px 30px;
+      max-width: 1400px;
+      margin: 0 auto 30px;
+    }
+
+    .footer-brand .logo-text {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .footer-brand p {
+      color: rgba(255, 255, 255, 0.4);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      max-width: 320px;
+      font-weight: 300;
+    }
+
+    .footer-brand .social-icons {
+      display: flex;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .footer-brand .social-icons a {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 1.2rem;
+      transition: 0.3s;
+    }
+
+    .footer-brand .social-icons a:hover {
+      color: var(--gold);
+      transform: translateY(-3px);
+    }
+
+    .footer-col h5 {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .footer-col ul li {
+      color: rgba(255, 255, 255, 0.35);
+      font-size: 0.9rem;
+      margin-bottom: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 300;
+    }
+
+    .footer-col ul li:hover {
+      color: var(--gold);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .footer-bottom span {
+      color: rgba(255, 255, 255, 0.2);
+      font-size: 0.8rem;
+    }
+
+    .footer-bottom .footer-legal {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom .footer-legal a {
+      color: rgba(255, 255, 255, 0.2);
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: 0.3s;
+    }
+
+    .footer-bottom .footer-legal a:hover {
+      color: var(--gold);
+    }
+
+    /* ==========================
+       RESPONSIVE
+    ========================== */
+    @media (max-width: 1200px) {
+      .video-text h1 {
+        font-size: 3.2rem;
+      }
+    }
+
+    @media (max-width: 992px) {
+      #navbar {
+        padding: 12px 30px;
+      }
+      .logo-text {
+        font-size: 24px;
+      }
+      .video-container {
+        height: 60vh;
+      }
+      .video-text {
+        left: 30px;
+        bottom: 50px;
+      }
+      .video-text h1 {
+        font-size: 2.6rem;
+      }
+      .heading h1 {
+        font-size: 2.6rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .service-container {
+        padding: 20px 24px 40px;
+        gap: 30px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #navbar {
+        flex-direction: column;
+        padding: 12px 20px;
+        gap: 12px;
+      }
+      #navbar nav {
+        gap: 16px;
+        justify-content: center;
+      }
+      #navbar nav a {
+        font-size: 13px;
+      }
+      .nav-btn {
+        padding: 8px 24px;
+        font-size: 13px;
+      }
+      .nav-btn-outline {
+        padding: 8px 20px;
+        font-size: 13px;
+      }
+      .video-container {
+        height: 50vh;
+      }
+      .video-text {
+        left: 20px;
+        bottom: 30px;
+      }
+      .video-text h1 {
+        font-size: 2rem;
+      }
+      .video-text p {
+        font-size: 0.9rem;
+      }
+      .video-text .badge {
+        font-size: 0.6rem;
+        padding: 3px 14px;
+      }
+      .heading {
+        padding: 40px 16px 30px;
+      }
+      .heading h1 {
+        font-size: 2rem;
+      }
+      .service-container {
+        padding: 10px 16px 30px;
+        gap: 24px;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      }
+      .service-card h3 {
+        font-size: 20px;
+      }
+      .service-card .card-btn {
+        padding: 11px 28px;
+        font-size: 13px;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 0 10px;
+      }
+      .footer-brand p {
+        max-width: 100%;
+      }
+      footer {
+        padding: 40px 20px 24px;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-text {
+        font-size: 18px;
+        letter-spacing: 1px;
+      }
+      .logo-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+      }
+      .video-container {
+        height: 40vh;
+      }
+      .video-text h1 {
+        font-size: 1.5rem;
+      }
+      .video-text p {
+        font-size: 0.8rem;
+      }
+      .heading h1 {
+        font-size: 1.6rem;
+      }
+      .service-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 10px 12px 20px;
+      }
+      .service-card {
+        border-radius: 16px;
+      }
+      .service-card .img-wrapper {
+        padding-top: 100%;
+      }
+      .service-card h3 {
+        font-size: 16px;
+        margin-top: 12px;
+      }
+      .service-card .price {
+        font-size: 0.9rem;
+      }
+      .service-card p {
+        font-size: 0.75rem;
+        padding: 2px 12px 4px;
+      }
+      .service-card .card-btn {
+        padding: 8px 18px;
+        font-size: 11px;
+        margin: 6px 12px 14px;
+      }
+      .service-card .badge-sale {
+        font-size: 0.5rem;
+        padding: 2px 10px;
+        top: 10px;
+        right: 10px;
+      }
+      .footer-grid {
+        gap: 20px;
+      }
+      .footer-col h5 {
+        font-size: 0.7rem;
+        margin-bottom: 10px;
+      }
+      .footer-col ul li {
+        font-size: 0.8rem;
+        margin-bottom: 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       NAVBAR
+  ========================= -->
+  <header>
+    <div id="navbar">
+      <div class="logo-wrapper">
+        <span class="logo-icon">EN</span>
+        <span class="logo-text">ELAN NOIRE</span>
+      </div>
+
+      <nav>
+        <a href="index.html">Collection</a>
+        <a href="selling.html">Midnight Oud</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <button class="nav-btn-outline"><i class="fas fa-user"></i> Login</button>
+        <button class="nav-btn"><i class="fas fa-shopping-bag"></i> Shop</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================
+       HERO VIDEO
+  ========================= -->
+  <section class="video-container">
+    <video autoplay muted loop playsinline class="hero-video">
+      <source src="Perfume_bottle_spraying_rose_petals_202608032321.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="video-overlay"></div>
+    <div class="video-text">
+      <span class="badge"><i class="fas fa-crown"></i> Signature Collection</span>
+      <h1>Luxury <span>Fragrances</span></h1>
+      <p>Discover our curated selection of premium perfumes — crafted for the discerning individual.</p>
+    </div>
+  </section>
+
+  <!-- =========================
+       HEADING
+  ========================= -->
+  <section class="heading">
+    <p class="subtitle">Explore Our Collection</p>
+    <h1>Welcome to <span>ELAN NOIRE</span></h1>
+    <p>Each fragrance tells a story — find yours.</p>
+  </section>
+
+  <!-- =========================
+       PRODUCT GRID
+  ========================= -->
+  <section class="service-container">
+
+    <!-- Card 1 -->
+    <div class="service-card">
+      <span class="badge-sale">Bestseller</span>
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030142.jpeg" alt="Ruby Noire" />
+      </div>
+      <h3>Ruby Noire</h3>
+      <div class="price">$189 <span>$249</span></div>
+      <p>Dark berries, saffron &amp; warm amber — a rich, sensual blend.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030145.jpeg" alt="Emerald Intense" />
+      </div>
+      <h3>Emerald Intense</h3>
+      <div class="price">$159 <span>$209</span></div>
+      <p>Green notes, crushed mint &amp; cedarwood — fresh &amp; bold.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030143.jpeg" alt="Oceanic Edge" />
+      </div>
+      <h3>Oceanic Edge</h3>
+      <div class="price">$139 <span>$189</span></div>
+      <p>Sea salt, driftwood &amp; a touch of citrus breeze.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="service-card">
+      <span class="badge-sale">New</span>
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030131.jpeg" alt="Amethyst Night" />
+      </div>
+      <h3>Amethyst Night</h3>
+      <div class="price">$219 <span>$279</span></div>
+      <p>Deep violet plum gradient — mysterious &amp; alluring.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030124.jpeg" alt="Silver Musk" />
+      </div>
+      <h3>Silver Musk</h3>
+      <div class="price">$199 <span>$259</span></div>
+      <p>Sleek metallic bottle — clean, minimalist &amp; sophisticated.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030110.jpeg" alt="Cotton Candy" />
+      </div>
+      <h3>Cotton Candy</h3>
+      <div class="price">$129 <span>$169</span></div>
+      <p>Playful pastel pink — sweet, light &amp; whimsical.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030134.jpeg" alt="Sand City" />
+      </div>
+      <h3>Sand City</h3>
+      <div class="price">$149 <span>$199</span></div>
+      <p>Warm terracotta tones — earthy &amp; grounded.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 8 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030128.jpeg" alt="Amber" />
+      </div>
+      <h3>Amber</h3>
+      <div class="price">$179 <span>$239</span></div>
+      <p>Warm amber-toned bottle — resinous comfort &amp; depth.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="service-card">
+      <span class="badge-sale">Limited</span>
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030142.jpeg_2K_202608041052.jpeg" alt="Glacier" />
+      </div>
+      <h3>Glacier</h3>
+      <div class="price">$259 <span>$329</span></div>
+      <p>Ice-blue geometric bottle — sharp, cool &amp; refreshing.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030142.jpeg_2K_202608041129.jpeg" alt="Jasmine" />
+      </div>
+      <h3>Jasmine</h3>
+      <div class="price">$169 <span>$219</span></div>
+      <p>Elegant glass bottle — white floral elegance.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 11 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030142.jpeg_2K_202608041202.jpeg" alt="Sapphire Dusk" />
+      </div>
+      <h3>Sapphire Dusk</h3>
+      <div class="price">$239 <span>$299</span></div>
+      <p>Deep, mysterious &amp; luxurious — perfect for evening.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+    <!-- Card 12 -->
+    <div class="service-card">
+      <div class="img-wrapper">
+        <img src="Luxury_perfume_bottle_NOIRE_2K_202608011509.jpeg_2K_202608022319.jpeg_2K_202608030142.jpeg_2K_202608041209.jpeg" alt="Lunar Glow" />
+      </div>
+      <h3>Lunar Glow</h3>
+      <div class="price">$209 <span>$269</span></div>
+      <p>Luminous silver — moonlit radiance &amp; soft glow.</p>
+      <button class="card-btn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+    </div>
+
+  </section>
+
+  <!-- =========================
+       FOOTER
+  ========================= -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="logo-text">ELAN NOIRE</span>
+        <p>Luxury fragrances crafted for every occasion. Timeless elegance in every drop.</p>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-x-twitter"></i></a>
+          <a href="#"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <ul>
+          <li>All Fragrances</li>
+          <li>Bestsellers</li>
+          <li>New Arrivals</li>
+          <li>Gift Sets</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Support</h5>
+        <ul>
+          <li>Track Order</li>
+          <li>Returns &amp; Exchange</li>
+          <li>Shipping Info</li>
+          <li>FAQs</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li>About Us</li>
+          <li>Careers</li>
+          <li>Contact</li>
+          <li>Press</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>&copy; 2026 ELAN NOIRE. All Rights Reserved.</span>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       JAVASCRIPT
+  ========================= -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function() {
+      if (window.pageYOffset > 30) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Add to cart functionality
+    document.querySelectorAll('.card-btn').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const productName = this.closest('.service-card').querySelector('h3').textContent;
+        const message = `🛒 ${productName} added to your cart!`;
+        // Simple alert - can be replaced with toast notification
+        alert(message);
+        // Visual feedback
+        this.innerHTML = '<i class="fas fa-check"></i> Added';
+        this.style.background = '#2ecc71';
+        this.style.color = '#fff';
+        setTimeout(() => {
+          this.innerHTML = '<i class="fas fa-shopping-bag"></i> Add to Cart';
+          this.style.background = '';
+          this.style.color = '';
+        }, 2000);
+      });
+    });
+
+    // Wishlist / heart click functionality
+    document.querySelectorAll('.service-card').forEach(card => {
+      // Add wishlist button
+      const wishBtn = document.createElement('button');
+      wishBtn.innerHTML = '<i class="far fa-heart"></i>';
+      wishBtn.style.cssText = `
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: rgba(255,255,255,0.85);
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        cursor: pointer;
+        transition: 0.3s;
+        font-size: 16px;
+        z-index: 3;
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #888;
+      `;
+      wishBtn.addEventListener('mouseenter', function() {
+        this.style.background = 'rgba(255,255,255,1)';
+        this.style.transform = 'scale(1.08)';
+      });
+      wishBtn.addEventListener('mouseleave', function() {
+        this.style.background = 'rgba(255,255,255,0.85)';
+        this.style.transform = 'scale(1)';
+      });
+      wishBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        const icon = this.querySelector('i');
+        icon.classList.toggle('far');
+        icon.classList.toggle('fas');
+        if (icon.classList.contains('fas')) {
+          this.style.color = '#e74c3c';
+          this.style.background = 'rgba(231,76,60,0.1)';
+          alert('❤️ Added to wishlist!');
+        } else {
+          this.style.color = '#888';
+          this.style.background = 'rgba(255,255,255,0.85)';
+        }
+      });
+      card.appendChild(wishBtn);
+    });
+
+    // Footer links click
+    document.querySelectorAll('.footer-col ul li, .footer-legal a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const text = this.textContent.trim();
+        alert(`📄 ${text} — page coming soon`);
+      });
+    });
+
+    // Nav links smooth scroll
+    document.querySelectorAll('#navbar nav a').forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const text = this.textContent.trim();
+        alert(`✨ Exploring ${text} collection`);
+      });
+    });
+
+    // Login button
+    document.querySelector('.nav-btn-outline')?.addEventListener('click', function() {
+      alert('🔐 Login modal would open here (premium feature)');
+    });
+
+    // Shop button
+    document.querySelector('.nav-btn')?.addEventListener('click', function() {
+      document.querySelector('.service-container').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Console welcome
+    console.log('%c ✦ ELAN NOIRE ✦ ', 'background: #D4AF37; color: #0a0a0a; font-size: 20px; font-weight: bold; padding: 10px 20px; border-radius: 8px;');
+    console.log('%c Luxury Fragrances — Timeless Elegance', 'color: #D4AF37; font-size: 14px;');
+
+    console.log('✅ All premium features loaded successfully!');
+  </script>
+
+</body>
+</html>
